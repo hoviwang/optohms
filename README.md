@@ -102,6 +102,23 @@ mkdir -p data/openclaw data/hermes
 docker compose up --build
 ```
 
+### 没有终端也能跑（Docker Desktop 图形界面）
+
+如果你现在**没有终端环境**，可以直接用 Docker Desktop 的 GUI：
+
+1. 安装并打开 Docker Desktop（Windows/Mac）。
+2. 在 GitHub 页面下载本仓库 ZIP（`Code` -> `Download ZIP`），解压到本地。
+3. 进入项目目录，把 `.env.example` 复制一份并重命名成 `.env`（双击改名即可）。
+4. 打开 Docker Desktop -> `Containers` / `Images` 页面，选择 `Compose` 或 `Create from file`，导入项目里的 `docker-compose.yml`。
+5. 点击 `Run` / `Start` 启动两个服务（`openclaw`、`hermes`）。
+6. 在浏览器访问：
+   - `http://localhost:3000/health`
+   - `http://localhost:8000/health`
+   看到 `{"ok":true}` 即启动成功。
+
+> 如果你愿意用“最少命令”的方式，也可以只执行一次：
+> `docker compose up --build`
+
 服务端口：
 
 - OpenClaw: `http://localhost:3000`
@@ -117,6 +134,8 @@ curl http://localhost:8000/health
 ---
 
 ## 5. API 示例
+
+你可以使用 Postman、Insomnia 或 Apifox（无需写代码）直接调用下面 3 个接口。
 
 ### 5.1 创建任务
 
@@ -190,4 +209,3 @@ uvicorn main:app --reload --port 8000
 - 加入 OpenTelemetry tracing
 - 回调失败重试与签名时间戳防重放
 - 引入 RBAC / API Key 管理
-
