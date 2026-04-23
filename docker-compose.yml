@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  openclaw_plugin:
+    build:
+      context: ./openclaw_plugin
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - DB_PATH=/app/data/openclaw.db
+      - HERMES_BRIDGE_URL=http://hermes_bridge:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data/openclaw:/app/data
+    depends_on:
+      - hermes_bridge
+
+  hermes_bridge:
+    build:
+      context: ./hermes_bridge
+    env_file:
+      - .env
+    environment:
+      - HERMES_DB_PATH=/app/data/hermes.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/hermes:/app/data
